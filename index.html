@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1322">
+  <meta name="description" content="Walk through a Japanese mountain valley at blue hour as paper lanterns rise.">
+  <title>Valley of Lanterns</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b1322'/%3E%3Cellipse cx='8' cy='8' rx='4' ry='5' fill='%23ffb765'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <canvas id="view" tabindex="-1" aria-label="Valley of Lanterns"></canvas>
+
+  <main id="whisper" data-state="loading">
+    <div id="dusk" aria-hidden="true">
+      <svg class="ridges" viewBox="-900 30 3240 450" preserveAspectRatio="xMidYMax slice">
+        <path fill="#2a3352" d="M-900 480V210L-700 150-520 215-300 120-120 190 60 130 210 185 380 95 470 140 560 78 690 160 800 118 930 40 1010 92 1090 70 1230 165 1380 110 1560 185 1740 105 1960 200 2150 135 2340 210V480z"/>
+        <path fill="#18213a" d="M-900 480V290L-660 225-420 285-180 205 40 270 230 200 400 258 540 205 660 262 780 292 900 238 1040 176 1180 246 1330 200 1520 275 1740 210 1980 285 2340 220V480z"/>
+        <path fill="#0b1322" d="M-900 480V350L-560 300-240 345 90 292 340 330 560 352 740 368 900 340 1090 290 1290 325 1540 285 1860 345 2340 300V480z"/>
+        <g fill="#ffb765"><circle cx="806" cy="374" r="2.4"/><circle cx="834" cy="368" r="2"/><circle cx="858" cy="372" r="2.6"/><circle cx="884" cy="361" r="1.8"/><circle cx="915" cy="354" r="2.2"/></g>
+      </svg>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <div id="emblem">
+        <b class="glow"></b>
+        <b class="ring"></b>
+        <b class="lamp"><svg viewBox="0 0 48 72"><path d="M24 0v9" stroke="#f3e6cf" stroke-opacity=".6"/><path fill="#ffb765" d="M13 13C3 22 3 50 13 59H35C45 50 45 22 35 13z"/><path fill="#ffe9c4" fill-opacity=".75" d="M18 17C12 27 12 45 18 55H30C36 45 36 27 30 17z"/><path fill="none" stroke="#8a4a1e" stroke-opacity=".42" d="M9 20H39M6.4 28H41.6M5.6 36H42.4M6.4 44H41.6M9 52H39"/><path fill="#0b1322" d="M14 9H34V13H14zM14 59H34V63H14z"/><path d="M24 63v9" stroke="#ffb765"/></svg></b>
+      </div>
+    </div>
+    <section class="entry" aria-labelledby="title">
+      <p class="place">Japan</p>
+      <h1 id="title">Valley of Lanterns</h1>
+      <div class="enter-row">
+        <button id="enter" type="button" disabled>Enter</button>
+        <div id="load">
+          <p><span id="load-words" role="status">Preparing the valley…</span> <span id="load-count"></span></p>
+          <div id="load-track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="load-bar"></div></div>
+        </div>
+      </div>
+      <p class="keys keys-mouse">WASD <i></i> Shift (Run) <i></i> Mouse <i></i> Esc</p>
+      <p class="keys keys-touch">Left: walk <i></i> Right: look</p>
+      <p id="problem" role="alert"></p>
+    </section>
+    <section class="pause" aria-label="Paused">
+      <button id="resume" type="button">Resume</button>
+      <button id="sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="quality" type="button">Quality Max</button>
+      <button id="pace" type="button" aria-pressed="false">Pace Normal</button>
+    </section>
+  </main>
+
+  <button id="touch-run" type="button" aria-label="Run" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg></button>
+  <button id="touch-pause" type="button" aria-label="Pause" tabindex="-1"></button>
+  <p id="run-badge" aria-hidden="true">Running</p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

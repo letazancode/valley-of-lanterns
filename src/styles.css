@@ -1,0 +1,311 @@
+:root {
+  --night: #0b1322;
+  --paper: #f3e6cf;
+  --ember: #ffb765;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Iowan Old Style", Georgia, serif;
+  --sans: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+  --edge: clamp(20px, 5vmin, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--night);
+  color: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The whisper: visible before entry and while paused, gone while walking. */
+#whisper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  display: grid;
+  place-items: end start;
+  padding:
+    calc(var(--edge) + env(safe-area-inset-top))
+    calc(var(--edge) + env(safe-area-inset-right))
+    calc(var(--edge) + env(safe-area-inset-bottom))
+    calc(var(--edge) + env(safe-area-inset-left));
+  background: linear-gradient(to top, rgb(7 12 24 / .72), rgb(7 12 24 / .12) 62%, transparent);
+  transition: opacity 1.1s ease, visibility 0s;
+}
+#whisper[data-state="walking"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.1s ease, visibility 0s 1.1s;
+}
+#whisper[data-state="paused"] { transition-duration: .35s, 0s; }
+#whisper section { display: none; }
+#whisper:is([data-state="loading"], [data-state="ready"]) .entry,
+#whisper[data-state="walking"][data-from="entry"] .entry { display: block; }
+#whisper[data-state="paused"] .pause,
+#whisper[data-state="walking"][data-from="pause"] .pause { display: flex; }
+
+/* The loading page: a painted dusk with a lantern until the first live frame, and a hairline that runs on from the line under Enter.
+   Only opacity and transform move, so the dusk stays smooth while the scene builds. Neither part takes room, so no word moves when it goes.
+   main.js takes both out of the layout after the fade, also when the visitor has already pressed Enter. */
+#dusk, #load {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .7s ease, visibility .7s;
+}
+#whisper[data-state="loading"] :is(#dusk, #load) { opacity: 1; visibility: visible; transition: none; }
+#dusk {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 26% at 62% 66%, rgb(255 183 101 / .26), transparent),
+    linear-gradient(#070d1b, #0b1322 18%, #1a2545 44%, #3b4164 60%, #5d5168 68%, #0b1322 86%);
+}
+.ridges {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: min(40%, max(120px, 34svh)); /* the drawing is 7.2 times as wide as high, so on a screen up to 2.4 to 1 it fills this height and no more */
+  overflow: visible;
+}
+/* They begin above the title, or to the right of it, and only rise from there. */
+#dusk i {
+  position: absolute;
+  left: 58%;
+  bottom: 48%;
+  width: clamp(26px, 7vmin, 64px);
+  aspect-ratio: 5 / 6;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 226 178 / .95), rgb(255 183 101 / .72) 26%, rgb(255 150 70 / .2) 56%, transparent);
+  opacity: 0;
+  animation: rise 22s linear -4s infinite;
+}
+#dusk i:nth-of-type(2) { left: 74%; width: clamp(18px, 4.6vmin, 42px); animation-duration: 27s; animation-delay: -15s; }
+#dusk i:nth-of-type(3) { left: 48%; width: clamp(14px, 3.4vmin, 32px); animation-duration: 31s; animation-delay: -11s; }
+#dusk i:nth-of-type(4) { left: 84%; width: clamp(34px, 9vmin, 84px); animation-duration: 25s; animation-delay: -9s; }
+#dusk i:nth-of-type(5) { left: 80%; width: clamp(20px, 5vmin, 46px); animation-duration: 29s; animation-delay: -20s; }
+#dusk i:nth-of-type(6) { left: 66%; width: clamp(12px, 2.8vmin, 26px); animation-duration: 34s; animation-delay: -26s; }
+#dusk i:nth-of-type(7) { left: 54%; width: clamp(12px, 3vmin, 28px); animation-duration: 33s; animation-delay: -18s; }
+@keyframes rise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  14% { opacity: .85; }
+  50% { transform: translate3d(3vmin, -28svh, 0); }
+  80% { opacity: .6; }
+  100% { opacity: 0; transform: translate3d(-1vmin, -56svh, 0) scale(.6); }
+}
+#emblem {
+  position: absolute;
+  left: 50%;
+  top: 33%;
+  width: clamp(88px, 24vmin, 210px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+#emblem b { position: absolute; border-radius: 50%; }
+#emblem .glow {
+  inset: -45%;
+  background: radial-gradient(closest-side, rgb(255 183 101 / .5), rgb(255 183 101 / .14) 48%, transparent);
+  animation: glow 4.6s ease-in-out infinite alternate;
+}
+#emblem .ring {
+  inset: 0;
+  border: 1.5px solid rgb(255 183 101 / .2);
+  border-top-color: var(--ember);
+  border-right-color: rgb(255 183 101 / .6);
+  animation: turn 7s linear infinite;
+}
+#emblem .lamp { inset: 21% 32%; animation: sway 5.5s ease-in-out infinite alternate; }
+#emblem svg { display: block; width: 100%; height: 100%; }
+@keyframes glow { from { opacity: .55; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes sway { from { transform: translateY(5%) rotate(-2.5deg); } to { transform: translateY(-5%) rotate(2.5deg); } }
+
+.enter-row { position: relative; width: fit-content; }
+#load {
+  left: calc(100% + 1.1rem);
+  bottom: 0;
+  width: min(17rem, 100vw - 2 * var(--edge) - env(safe-area-inset-left) - env(safe-area-inset-right) - 5.4rem);
+}
+#load p {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: .8em;
+  margin: 0 0 .6rem;
+  font: 400 clamp(.75rem, .7rem + .25vw, .9rem)/1.3 var(--sans);
+  color: rgb(243 230 207 / .86);
+}
+#load-count { flex: none; font-variant-numeric: tabular-nums; }
+#load-track { height: 1px; background: rgb(243 230 207 / .24); }
+#load-bar {
+  height: 100%;
+  background: var(--ember);
+  box-shadow: 0 0 6px rgb(255 183 101 / .6);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+#whisper[data-state="ready"] #load-bar { transition: transform .35s ease-out; }
+
+.place, .keys {
+  margin: 0;
+  font: 400 clamp(.8rem, .74rem + .25vw, .95rem)/1.4 var(--sans);
+  color: rgb(243 230 207 / .78);
+}
+h1 {
+  margin: .1em 0 .7em;
+  max-width: 11ch;
+  font: 400 clamp(2.3rem, 1.5rem + 4.2vmin, 4.6rem)/1.06 var(--serif);
+  text-wrap: balance;
+}
+.keys { margin-top: 1.4rem; }
+.keys i {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 .6em .22em;
+  border-radius: 50%;
+  background: var(--ember);
+}
+.keys-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .keys-mouse { display: none; }
+  .keys-touch { display: block; }
+}
+#problem { margin: 0; font: 400 1rem/1.4 var(--sans); }
+
+.pause { flex-wrap: wrap; gap: .4rem clamp(1.2rem, 4vw, 2.6rem); }
+
+#whisper button {
+  min-width: 44px;
+  min-height: 48px;
+  padding: .3em 0;
+  border: 0;
+  border-bottom: 1px solid rgb(255 183 101 / .55);
+  background: none;
+  color: var(--paper);
+  font: 400 clamp(1.1rem, 1rem + .5vw, 1.4rem)/1.2 var(--serif);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, opacity .6s;
+}
+#whisper button:hover { color: var(--ember); border-color: var(--ember); }
+#whisper button:focus-visible { outline: none; color: var(--ember); border-color: var(--ember); box-shadow: 0 2px 0 var(--ember); }
+#whisper button:disabled { opacity: .35; cursor: default; }
+
+/* Touch aids: shown only during and just after a touch. */
+.stick {
+  position: fixed;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border: 1px solid rgb(243 230 207 / .34);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.stick.on { opacity: 1; }
+.stick span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: rgb(243 230 207 / .26);
+}
+#touch-pause {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background:
+    linear-gradient(var(--paper), var(--paper)) 19px 50% / 2px 16px no-repeat,
+    linear-gradient(var(--paper), var(--paper)) 27px 50% / 2px 16px no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s;
+}
+#touch-pause.on { opacity: .6; pointer-events: auto; }
+#touch-run {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(64px + env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s;
+}
+#touch-run svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; }
+#touch-run.on { opacity: .6; pointer-events: auto; }
+#touch-run[aria-pressed="true"] { color: var(--ember); }
+#touch-run.on[aria-pressed="true"] { opacity: .95; }
+
+/* Shown only while Run is on and the visitor walks. The menu fades and the left thumb rests at the bottom, so it is at the top. */
+#run-badge {
+  position: fixed;
+  left: calc(var(--edge) + env(safe-area-inset-left));
+  top: calc(var(--edge) + env(safe-area-inset-top));
+  margin: 0;
+  font: 400 clamp(.8rem, .74rem + .25vw, .95rem)/1.4 var(--sans);
+  color: var(--ember);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity .3s;
+}
+#run-badge.on { opacity: .72; }
+
+@media (max-height: 520px) {
+  #dusk i { bottom: 62%; } /* the title reaches higher on a low screen */
+}
+@media (max-height: 420px) {
+  h1 { max-width: none; margin-bottom: .35em; }
+  .keys { margin-top: .7rem; }
+  #emblem { left: 76%; top: 36%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #whisper, #whisper *, .stick, #touch-pause, #touch-run, #run-badge { transition-duration: .01s !important; }
+  #dusk i { animation-play-state: paused; }
+  #emblem b { animation: none; }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "valley-of-lanterns",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A walkable Japanese valley at blue hour, made entirely in code with Three.js, WebGL and Web Audio.",
+  "license": "MIT",
+  "author": "letazancode",
+  "homepage": "https://letazancode.com/play/valley-of-lanterns/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/letazancode/valley-of-lanterns.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  }
+}
